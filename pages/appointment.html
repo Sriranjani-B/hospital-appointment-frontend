@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Aarogyam Multi-Speciality Hospital</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .booking-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #0b5ed7 100%);
+            color: white;
+            padding: 120px 0 60px;
+        }
+        .booking-card {
+            background: var(--card-bg-light);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            margin-top: -50px;
+            z-index: 10;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <i class="fa-solid fa-heart-pulse fa-lg me-2"></i>
+                Aarogyam Hospital
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="departments.html">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="appointment.html" class="btn btn-primary-custom d-none d-lg-block">Appointments</a>
+                    <a href="login.html" class="nav-link">Login</a>
+                    <a href="register.html" class="nav-link">Register</a>
+                    <div id="darkModeToggle"><i class="fa-solid fa-moon"></i></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="booking-header text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold" data-aos="fade-up">Book an Appointment</h1>
+            <p class="lead text-white-50" data-aos="fade-up" data-aos-delay="100">Schedule your visit with our expert doctors quickly and easily.</p>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="pb-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card border-0 booking-card p-4 p-md-5" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="mb-4 text-primary fw-bold border-bottom pb-3"><i class="fa-regular fa-calendar-check me-2"></i> Patient & Appointment Details</h3>
+                        
+                        <form id="appointmentForm" onsubmit="handleBooking(event)">
+                            <div class="row g-4">
+                                <!-- Personal Info -->
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted fw-bold">Patient Name *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-0"><i class="fa-solid fa-user text-muted"></i></span>
+                                        <input type="text" class="form-control bg-light border-0 py-2" id="patientName" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label text-muted fw-bold">Age *</label>
+                                    <input type="number" class="form-control bg-light border-0 py-2" id="age" min="1" max="120" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label text-muted fw-bold">Gender *</label>
+                                    <select class="form-select bg-light border-0 py-2" id="gender" required>
+                                        <option value="" selected disabled>Select</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted fw-bold">Phone Number *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-0"><i class="fa-solid fa-phone text-muted"></i></span>
+                                        <input type="tel" class="form-control bg-light border-0 py-2" id="phone" pattern="[0-9]{10,12}" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted fw-bold">Email Address</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-0"><i class="fa-solid fa-envelope text-muted"></i></span>
+                                        <input type="email" class="form-control bg-light border-0 py-2" id="email">
+                                    </div>
+                                </div>
+                                
+                                <!-- Appointment Info -->
+                                <div class="col-md-6 mt-5">
+                                    <label class="form-label text-muted fw-bold">Department *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-0"><i class="fa-solid fa-hospital text-muted"></i></span>
+                                        <select class="form-select bg-light border-0 py-2" id="department" required onchange="populateDoctors()">
+                                            <option value="" selected disabled>Select Department</option>
+                                            <option value="Cardiology">Cardiology</option>
+                                            <option value="Neurology">Neurology</option>
+                                            <option value="Orthopedics">Orthopedics</option>
+                                            <option value="Pediatrics">Pediatrics</option>
+                                            <option value="General Medicine">General Medicine</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-5">
+                                    <label class="form-label text-muted fw-bold">Preferred Doctor *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-0"><i class="fa-solid fa-user-doctor text-muted"></i></span>
+                                        <select class="form-select bg-light border-0 py-2" id="doctor" required>
+                                            <option value="" selected disabled>Select Department First</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted fw-bold">Appointment Date *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-0"><i class="fa-solid fa-calendar-day text-muted"></i></span>
+                                        <input type="date" class="form-control bg-light border-0 py-2" id="date" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted fw-bold">Preferred Time *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-0"><i class="fa-solid fa-clock text-muted"></i></span>
+                                        <select class="form-select bg-light border-0 py-2" id="time" required>
+                                            <option value="" selected disabled>Select Time Slot</option>
+                                            <option value="09:00 AM - 10:00 AM">09:00 AM - 10:00 AM</option>
+                                            <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                                            <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                                            <option value="12:00 PM - 01:00 PM">12:00 PM - 01:00 PM</option>
+                                            <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+                                            <option value="03:00 PM - 04:00 PM">03:00 PM - 04:00 PM</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label class="form-label text-muted fw-bold">Symptoms / Reason for Visit *</label>
+                                    <textarea class="form-control bg-light border-0 py-3" id="symptoms" rows="3" placeholder="Briefly describe your symptoms or reason for appointment..." required></textarea>
+                                </div>
+                                
+                                <!-- Buttons -->
+                                <div class="col-12 mt-5 border-top pt-4">
+                                    <div class="d-flex gap-3 justify-content-end">
+                                        <button type="reset" class="btn btn-outline-secondary px-4 py-2 rounded-pill fw-bold">Reset Form</button>
+                                        <button type="submit" class="btn btn-primary-custom px-5 py-2 fs-5">Confirm Booking <i class="fa-solid fa-check-circle ms-2"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg text-center p-4">
+                <div class="modal-body">
+                    <div class="text-success mb-3" style="font-size: 5rem;">
+                        <i class="fa-regular fa-circle-check"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3">Booking Confirmed!</h3>
+                    <p class="text-muted mb-4">Your appointment has been successfully scheduled. We have sent the details to your registered email address.</p>
+                    
+                    <div class="bg-light rounded p-3 mb-4 text-start small">
+                        <div class="row mb-2">
+                            <div class="col-5 text-muted">Patient Name:</div>
+                            <div class="col-7 fw-bold" id="confirmName"></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-5 text-muted">Doctor:</div>
+                            <div class="col-7 fw-bold text-primary" id="confirmDoc"></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-5 text-muted">Date & Time:</div>
+                            <div class="col-7 fw-bold" id="confirmDateTime"></div>
+                        </div>
+                    </div>
+                    
+                    <a href="dashboard.html" class="btn btn-primary-custom w-100 py-2">Go to Dashboard</a>
+                    <button type="button" class="btn btn-link text-muted text-decoration-none mt-2" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white-50 py-5 mt-5">
+        <div class="container text-center">
+            <h4 class="text-white mb-3">Aarogyam Hospital</h4>
+            <p>&copy; 2026 Aarogyam Multi-Speciality Hospital. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true });</script>
+    <script src="../js/script.js"></script>
+    
+    <script>
+        // Dummy Data for Doctors
+        const doctorData = {
+            "Cardiology": ["Dr. Priya Sharma", "Dr. Rajesh Kumar"],
+            "Neurology": ["Dr. Arjun Kumar", "Dr. Meera Reddy"],
+            "Orthopedics": ["Dr. Meera Nair", "Dr. Suresh Menon"],
+            "Pediatrics": ["Dr. Rahul Menon", "Dr. Rohan Das"],
+            "General Medicine": ["Dr. Aditi Rao", "Dr. Sanjay Verma"]
+        };
+
+        function populateDoctors() {
+            const deptSelect = document.getElementById('department');
+            const docSelect = document.getElementById('doctor');
+            const selectedDept = deptSelect.value;
+            
+            docSelect.innerHTML = '<option value="" selected disabled>Select Doctor</option>';
+            
+            if (doctorData[selectedDept]) {
+                doctorData[selectedDept].forEach(doc => {
+                    const option = document.createElement('option');
+                    option.value = doc;
+                    option.textContent = doc;
+                    docSelect.appendChild(option);
+                });
+            }
+        }
+
+        // Restrict past dates
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('date');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        });
+
+        function handleBooking(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('patientName').value;
+            const doctor = document.getElementById('doctor').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            
+            // Populate Modal
+            document.getElementById('confirmName').innerText = name;
+            document.getElementById('confirmDoc').innerText = doctor;
+            document.getElementById('confirmDateTime').innerText = `${date} at ${time}`;
+            
+            // Show Bootstrap Modal
+            const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+            successModal.show();
+            
+            // Optional: reset form after a short delay
+            setTimeout(() => {
+                document.getElementById('appointmentForm').reset();
+                document.getElementById('doctor').innerHTML = '<option value="" selected disabled>Select Department First</option>';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | Aarogyam Admin</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .dashboard-wrapper { padding-top: 100px; background-color: var(--bg-light); min-height: 100vh; }
+        .dashboard-card { background: var(--card-bg-light); border-radius: var(--border-radius); border: 1px solid rgba(0,0,0,0.05); box-shadow: var(--shadow-sm); }
+        .chart-placeholder {
+            height: 350px;
+            background: repeating-linear-gradient(45deg, rgba(13, 110, 253, 0.05), rgba(13, 110, 253, 0.05) 10px, rgba(13, 110, 253, 0.1) 10px, rgba(13, 110, 253, 0.1) 20px);
+            border-radius: 12px;
+            border: 1px dashed var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top glass border-bottom">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <i class="fa-solid fa-heart-pulse fa-lg me-2 text-primary"></i>
+                <span class="fw-bold">Aarogyam Admin</span>
+            </a>
+            <div class="d-flex align-items-center ms-auto gap-3">
+                <a href="admin-dashboard.html" class="btn btn-outline-primary btn-sm rounded-pill fw-bold">Back to Dashboard</a>
+                <div id="darkModeToggle"><i class="fa-solid fa-moon"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-wrapper pb-5">
+        <div class="container-fluid px-4">
+            <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-down">
+                <div>
+                    <h3 class="fw-bold mb-1">Hospital Reports</h3>
+                    <p class="text-muted small mb-0">Detailed analytics and statistics.</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-danger rounded-pill fw-bold"><i class="fa-solid fa-file-pdf me-2"></i>Export PDF</button>
+                    <button class="btn btn-success rounded-pill fw-bold"><i class="fa-solid fa-file-excel me-2"></i>Export Excel</button>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <ul class="nav nav-pills mb-4 bg-white p-2 rounded-pill shadow-sm d-inline-flex" id="pills-tab" role="tablist" data-aos="fade-up">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active rounded-pill px-4 fw-bold" data-bs-toggle="pill" data-bs-target="#daily" type="button">Daily</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4 fw-bold" data-bs-toggle="pill" data-bs-target="#weekly" type="button">Weekly</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4 fw-bold" data-bs-toggle="pill" data-bs-target="#monthly" type="button">Monthly</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="pills-tabContent" data-aos="fade-up" data-aos-delay="100">
+                <div class="tab-pane fade show active" id="daily" role="tabpanel">
+                    
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="dashboard-card p-4">
+                                <h5 class="fw-bold mb-4">Patient Statistics (Today)</h5>
+                                <div class="chart-placeholder">[ Bar Chart: Patient Demographics ]</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="dashboard-card p-4">
+                                <h5 class="fw-bold mb-4">Department Performance</h5>
+                                <div class="chart-placeholder" style="border-color: var(--success); color: var(--success);">[ Pie Chart: Dept Revenue ]</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card p-4 mb-4">
+                        <h5 class="fw-bold mb-4">Doctor Performance Matrix</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Doctor Name</th>
+                                        <th>Department</th>
+                                        <th>Appointments Done</th>
+                                        <th>Revenue Generated</th>
+                                        <th>Rating</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">Dr. Priya Sharma</td>
+                                        <td>Cardiology</td>
+                                        <td>15</td>
+                                        <td class="text-success fw-bold">₹15,000</td>
+                                        <td><i class="fa-solid fa-star text-warning"></i> 4.9</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Dr. Arjun Kumar</td>
+                                        <td>Neurology</td>
+                                        <td>12</td>
+                                        <td class="text-success fw-bold">₹14,400</td>
+                                        <td><i class="fa-solid fa-star text-warning"></i> 4.8</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div class="tab-pane fade" id="weekly" role="tabpanel">
+                    <div class="dashboard-card p-4 text-center py-5">
+                        <h4 class="text-muted">Weekly Data Aggregation In Progress...</h4>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="monthly" role="tabpanel">
+                    <div class="dashboard-card p-4 text-center py-5">
+                        <h4 class="text-muted">Monthly Data Aggregation In Progress...</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true });</script>
+    <script src="../js/script.js"></script>
+</body>
+</html>

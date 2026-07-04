@@ -1,0 +1,195 @@
+PROJECT TITLE
+Hospital Appointment Booking System
+
+PROJECT DESCRIPTION
+Hospital Appointment Booking System is a web-based application that allows patients to book appointments with doctors online. The system helps hospitals manage doctors, patients, and appointments efficiently by reducing manual work and improving patient experience.
+
+OBJECTIVES
+- Develop a secure web-based hospital appointment system.
+- Reduce manual appointment booking.
+- Allow patients to book appointments online.
+- Help doctors manage appointments efficiently.
+- Provide an admin panel to manage the complete hospital system.
+- Store all information securely in MySQL database.
+
+TECHNOLOGIES USED
+
+Frontend
+- HTML5
+- CSS3
+- Bootstrap 5
+- JavaScript
+
+Backend
+- Java
+- Spring Boot
+- REST API
+
+Database
+- MySQL (XAMPP)
+
+Version Control
+- Git
+- GitHub
+
+Additional Technology
+- Email Notification
+- JWT Authentication
+- Form Validation
+
+USER ROLES
+
+Admin
+- Login
+- Dashboard
+- Manage Doctors
+- Manage Patients
+- View All Appointments
+- Approve Appointments
+- Reject Appointments
+- Manage Departments
+- Reports
+
+Doctor
+- Login
+- Dashboard
+- View Today's Appointments
+- View Patient Details
+- Update Appointment Status
+- View Appointment History
+
+Patient
+- Register
+- Login
+- Update Profile
+- Search Doctors
+- View Doctor Details
+- Book Appointment
+- Cancel Appointment
+- View Appointment History
+
+MAIN MODULES
+1. Authentication Module
+2. Patient Management
+3. Doctor Management
+4. Appointment Management
+5. Admin Dashboard
+6. Email Notification
+7. Reports
+
+DATABASE TABLES
+Admin
+- admin_id
+- name
+- email
+- password
+
+Doctors
+- doctor_id
+- name
+- specialization
+- experience
+- phone
+- email
+- available_days
+- available_time
+
+Patients
+- patient_id
+- name
+- gender
+- age
+- phone
+- email
+- password
+- address
+
+Appointments
+- appointment_id
+- patient_id
+- doctor_id
+- appointment_date
+- appointment_time
+- status
+- created_at
+
+Departments
+- department_id
+- department_name
+
+FEATURES
+- Secure Login
+- Registration
+- Doctor Search
+- Book Appointment
+- Appointment Approval
+- Appointment Cancellation
+- Appointment History
+- Dashboard Analytics
+- Responsive Design
+- Email Notification
+- Input Validation
+
+FRONTEND PAGES
+- Home
+- About
+- Contact
+- Login
+- Register
+- Patient Dashboard
+- Doctor Dashboard
+- Admin Dashboard
+- Book Appointment
+- Appointment History
+- Manage Doctors
+- Manage Patients
+
+BACKEND APIs
+- Authentication API
+- Patient API
+- Doctor API
+- Appointment API
+- Admin API
+
+VALIDATION
+- Required Fields
+- Email Validation
+- Mobile Number Validation
+- Password Validation
+- Date Validation
+- Time Slot Validation
+
+PROJECT WORKFLOW
+Patient Registration
+↓
+Login
+↓
+Search Doctor
+↓
+Select Date & Time
+↓
+Book Appointment
+↓
+Store Data in MySQL
+↓
+Doctor/Admin Reviews Appointment
+↓
+Approve or Reject Appointment
+↓
+Send Email Notification
+
+FOLDER STRUCTURE
+- hospital-appointment-frontend
+- hospital-appointment-backend
+
+FUTURE ENHANCEMENTS
+- Online Payment
+- Video Consultation
+- SMS Notification
+- AI Chatbot
+- Medical Record Management
+- Prescription Upload
+- QR Code Appointment Verification
+
+PROJECT OUTCOME
+The Hospital Appointment Booking System provides an efficient, secure, and user-friendly platform for managing hospital appointments digitally. It saves time, reduces paperwork, and improves the overall patient experience.

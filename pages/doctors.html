@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors | Aarogyam Multi-Speciality Hospital</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <i class="fa-solid fa-heart-pulse fa-lg me-2"></i>
+                Aarogyam Hospital
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="departments.html">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="../index.html#appointments" class="btn btn-primary-custom d-none d-lg-block">Appointments</a>
+                    <a href="#" class="nav-link">Login</a>
+                    <a href="#" class="nav-link">Register</a>
+                    <div id="darkModeToggle"><i class="fa-solid fa-moon"></i></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header mt-5 pt-5 pb-5 bg-light" style="background: linear-gradient(135deg, var(--accent-color) 0%, rgba(255,255,255,0) 100%);">
+        <div class="container text-center pt-5">
+            <h1 class="display-4 fw-bold text-primary" data-aos="fade-up">Our Expert Doctors</h1>
+            <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Meet our team of highly qualified specialists.</p>
+            
+            <!-- Search and Filter -->
+            <div class="row justify-content-center mt-5" data-aos="fade-up" data-aos-delay="200">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm rounded-pill p-2">
+                        <form class="d-flex align-items-center w-100">
+                            <select class="form-select border-0 me-2 rounded-pill" id="deptFilter" aria-label="Department Filter" style="width: 200px; box-shadow: none;">
+                                <option value="All" selected>All Departments</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="Gynecology">Gynecology</option>
+                                <option value="General Medicine">General Medicine</option>
+                            </select>
+                            <div class="vr mx-2"></div>
+                            <input type="text" id="searchDoctor" class="form-control border-0 rounded-pill ms-2" placeholder="Search by doctor name..." style="box-shadow: none;">
+                            <button class="btn btn-primary-custom rounded-pill px-4 ms-2" type="button" onclick="document.getElementById('searchDoctor').dispatchEvent(new Event('input'))"><i class="fa-solid fa-search"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Grid -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <div id="doctorsGrid" class="row g-4"></div>
+                <script>
+                    const doctors = [
+                        { name: "Dr. Priya Sharma", spec: "Cardiology", role: "Cardiologist", exp: 15, fee: 1000, rating: "4.9" },
+                        { name: "Dr. Arjun Kumar", spec: "Neurology", role: "Neurologist", exp: 12, fee: 1200, rating: "4.8" },
+                        { name: "Dr. Meera Nair", spec: "Orthopedics", role: "Orthopedic Surgeon", exp: 18, fee: 1500, rating: "4.7" },
+                        { name: "Dr. Rahul Menon", spec: "Pediatrics", role: "Pediatrician", exp: 10, fee: 800, rating: "4.9" },
+                        { name: "Dr. Kavya Iyer", spec: "Dermatology", role: "Dermatologist", exp: 8, fee: 700, rating: "4.6" },
+                        { name: "Dr. Sanjay Patel", spec: "Gynecology", role: "Gynecologist", exp: 20, fee: 1500, rating: "4.8" },
+                        { name: "Dr. Aditi Rao", spec: "General Medicine", role: "General Physician", exp: 14, fee: 600, rating: "4.7" },
+                        { name: "Dr. Vikram Singh", spec: "ENT", role: "ENT Specialist", exp: 16, fee: 900, rating: "4.8" },
+                        { name: "Dr. Neha Kapoor", spec: "Ophthalmology", role: "Ophthalmologist", exp: 11, fee: 1000, rating: "4.9" },
+                        { name: "Dr. Rohan Menon", spec: "Dentistry", role: "Dentist", exp: 9, fee: 500, rating: "4.6" },
+                        { name: "Dr. Sneha Krishnan", spec: "Urology", role: "Urologist", exp: 13, fee: 1100, rating: "4.7" },
+                        { name: "Dr. Amit Verma", spec: "Pulmonology", role: "Pulmonologist", exp: 17, fee: 1300, rating: "4.8" }
+                    ];
+
+                    const renderDoctors = (filteredDoctors) => {
+                        const grid = document.getElementById('doctorsGrid');
+                        grid.innerHTML = '';
+                        if(filteredDoctors.length === 0) {
+                            grid.innerHTML = '<div class="col-12 text-center py-5"><h4 class="text-muted">No doctors found matching your criteria.</h4></div>';
+                            return;
+                        }
+                        
+                        filteredDoctors.forEach((doc, i) => {
+                            let delay = (i % 4) * 100;
+                            grid.innerHTML += `
+                                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="${delay}">
+                                    <div class="card border-0 shadow-sm rounded-4 h-100 doctor-card overflow-hidden">
+                                        <div class="position-relative bg-light pt-4 px-4 text-center" style="background: var(--accent-color) !important;">
+                                            <img src="../images/doctor.png" class="img-fluid doctor-img" alt="${doc.name}" style="height: 200px; object-fit: contain;">
+                                            <div class="position-absolute top-0 end-0 bg-primary text-white px-2 py-1 m-2 rounded text-sm fw-bold">
+                                                <i class="fa-solid fa-star text-warning"></i> ${doc.rating}
+                                            </div>
+                                        </div>
+                                        <div class="card-body p-4">
+                                            <div class="text-primary mb-1 small fw-bold text-uppercase">${doc.role}</div>
+                                            <h5 class="card-title fw-bold mb-1">${doc.name}</h5>
+                                            <p class="text-muted small mb-3">MBBS, MD (${doc.spec})</p>
+                                            
+                                            <ul class="list-unstyled mb-4 small text-muted">
+                                                <li class="mb-2"><i class="fa-solid fa-briefcase text-primary me-2"></i> ${doc.exp} Years Exp.</li>
+                                                <li class="mb-2"><i class="fa-solid fa-calendar-check text-primary me-2"></i> Mon - Sat</li>
+                                                <li class="mb-2"><i class="fa-solid fa-indian-rupee-sign text-primary me-2"></i> ${doc.fee} Consultation</li>
+                                            </ul>
+                                            
+                                            <div class="d-flex gap-2">
+                                                <a href="doctor-details.html" class="btn btn-outline-primary w-50 py-2 rounded-pill small">View Profile</a>
+                                                <a href="appointment.html" class="btn btn-primary w-50 py-2 rounded-pill small">Book Now</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    };
+
+                    // Initial Render
+                    renderDoctors(doctors);
+
+                    // Search and Filter Logic
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const searchInput = document.getElementById('searchDoctor');
+                        const deptSelect = document.getElementById('deptFilter');
+
+                        const filterDocs = () => {
+                            const query = searchInput.value.toLowerCase();
+                            const dept = deptSelect.value;
+                            
+                            const filtered = doctors.filter(doc => {
+                                const matchesSearch = doc.name.toLowerCase().includes(query) || doc.role.toLowerCase().includes(query);
+                                const matchesDept = dept === 'All' || doc.spec === dept;
+                                return matchesSearch && matchesDept;
+                            });
+                            
+                            renderDoctors(filtered);
+                        };
+
+                        if(searchInput) searchInput.addEventListener('input', filterDocs);
+                        if(deptSelect) deptSelect.addEventListener('change', filterDocs);
+                    });
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer bg-dark text-white-50 py-5 mt-0">
+        <div class="container text-center">
+            <h4 class="text-white mb-3">Aarogyam Hospital</h4>
+            <p>&copy; 2026 Aarogyam Multi-Speciality Hospital. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true, offset: 50, duration: 800 });</script>
+    <script src="../js/script.js"></script>
+</body>
+</html>

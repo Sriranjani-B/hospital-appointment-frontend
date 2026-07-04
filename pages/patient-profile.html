@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Profile | Aarogyam Hospital</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #0b5ed7 100%);
+            padding: 120px 0 80px;
+            color: white;
+            position: relative;
+        }
+        .profile-img-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin: -75px auto 20px;
+            background: white;
+        }
+        .profile-card {
+            background: var(--card-bg-light);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        body.dark-mode .profile-card { border: 1px solid rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top glass">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <i class="fa-solid fa-heart-pulse fa-lg me-2"></i>
+                Aarogyam Hospital
+            </a>
+            <div class="d-flex align-items-center ms-auto gap-3">
+                <a href="dashboard.html" class="btn btn-outline-primary btn-sm rounded-pill fw-bold d-none d-md-block">Back to Dashboard</a>
+                <div id="darkModeToggle"><i class="fa-solid fa-moon"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Background -->
+    <div class="profile-header text-center">
+        <div class="container">
+            <h2 class="fw-bold" data-aos="fade-up">My Profile</h2>
+            <p class="text-white-50" data-aos="fade-up" data-aos-delay="100">Manage your personal and medical information</p>
+        </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            <!-- Left Column: Picture & Summary -->
+            <div class="col-lg-4 mb-4">
+                <div class="profile-card p-4 text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="profile-img-container">
+                        <img src="../images/doctor.png" alt="Profile" class="img-fluid" style="object-fit: cover; width: 100%; height: 100%;">
+                    </div>
+                    <h4 class="fw-bold mb-1">John Doe</h4>
+                    <p class="text-primary fw-bold small mb-3">Patient ID: PAT-98765</p>
+                    
+                    <div class="d-flex justify-content-center gap-2 mb-4">
+                        <button class="btn btn-sm btn-primary rounded-pill px-3"><i class="fa-solid fa-pen me-1"></i> Edit Profile</button>
+                        <button class="btn btn-sm btn-outline-danger rounded-pill px-3"><i class="fa-solid fa-file-pdf me-1"></i> Download Report</button>
+                    </div>
+                    
+                    <div class="border-top pt-3 text-start">
+                        <p class="mb-2 text-muted small fw-bold text-uppercase">Quick Info</p>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2 d-flex align-items-center"><i class="fa-solid fa-tint text-danger w-20px me-2"></i> <strong>O+</strong> (Blood Group)</li>
+                            <li class="mb-2 d-flex align-items-center"><i class="fa-solid fa-calendar w-20px me-2 text-primary"></i> <strong>32</strong> Years Old</li>
+                            <li class="mb-2 d-flex align-items-center"><i class="fa-solid fa-venus-mars w-20px me-2 text-success"></i> Male</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Details -->
+            <div class="col-lg-8">
+                <div class="profile-card p-4 p-md-5 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <h5 class="fw-bold mb-4 pb-2 border-bottom text-primary"><i class="fa-solid fa-user me-2"></i> Personal Information</h5>
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Full Name</p>
+                            <h6 class="fw-bold">John Doe</h6>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Email Address</p>
+                            <h6 class="fw-bold">john.doe@example.com</h6>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Phone Number</p>
+                            <h6 class="fw-bold">+91 98765 43210</h6>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Date of Birth</p>
+                            <h6 class="fw-bold">15 August 1994</h6>
+                        </div>
+                        <div class="col-12">
+                            <p class="text-muted small mb-1">Address</p>
+                            <h6 class="fw-bold">123 Health Avenue, Medical District, Mumbai, India - 400001</h6>
+                        </div>
+                    </div>
+                    
+                    <h5 class="fw-bold mb-4 pb-2 border-bottom text-primary"><i class="fa-solid fa-briefcase-medical me-2"></i> Medical Information</h5>
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Emergency Contact</p>
+                            <h6 class="fw-bold">Jane Doe (+91 98765 12345)</h6>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Known Allergies</p>
+                            <h6 class="fw-bold text-danger">Penicillin, Peanuts</h6>
+                        </div>
+                        <div class="col-12">
+                            <p class="text-muted small mb-1">Chronic Conditions</p>
+                            <h6 class="fw-bold">Asthma (Mild)</h6>
+                        </div>
+                    </div>
+                    
+                    <h5 class="fw-bold mb-4 pb-2 border-bottom text-primary"><i class="fa-solid fa-clock-rotate-left me-2"></i> Recent History</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Doctor</th>
+                                    <th>Diagnosis</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">15 Jul 2026</td>
+                                    <td>Dr. Priya Sharma</td>
+                                    <td>Routine Checkup</td>
+                                    <td><span class="badge bg-warning text-dark">Upcoming</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">10 Jun 2026</td>
+                                    <td>Dr. Arjun Kumar</td>
+                                    <td>Migraine Assessment</td>
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true });</script>
+    <script src="../js/script.js"></script>
+</body>
+</html>

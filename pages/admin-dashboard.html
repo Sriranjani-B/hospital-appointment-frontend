@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Aarogyam Hospital</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .dashboard-wrapper {
+            padding-top: 100px;
+            background-color: var(--bg-light);
+            min-height: 100vh;
+        }
+        .dashboard-card {
+            background: var(--card-bg-light);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .dashboard-card:hover { box-shadow: var(--shadow-md); }
+        .sidebar-menu a {
+            color: var(--text-dark);
+            padding: 12px 20px;
+            display: block;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+        .stat-card-admin {
+            border-radius: var(--border-radius);
+            padding: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card-admin .icon-bg {
+            position: absolute;
+            right: -10px;
+            bottom: -15px;
+            font-size: 5rem;
+            opacity: 0.15;
+            transform: rotate(-10deg);
+        }
+        .chart-placeholder {
+            height: 300px;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(13, 110, 253, 0.05),
+                rgba(13, 110, 253, 0.05) 10px,
+                rgba(13, 110, 253, 0.1) 10px,
+                rgba(13, 110, 253, 0.1) 20px
+            );
+            border-radius: 12px;
+            border: 1px dashed var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top glass border-bottom">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <i class="fa-solid fa-heart-pulse fa-lg me-2 text-primary"></i>
+                <span class="fw-bold">Aarogyam Admin</span>
+            </a>
+            <div class="d-flex align-items-center ms-auto gap-3">
+                <div class="position-relative">
+                    <i class="fa-solid fa-bell fs-5 text-muted"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                </div>
+                <div id="darkModeToggle" class="me-2"><i class="fa-solid fa-moon"></i></div>
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark fw-bold" data-bs-toggle="dropdown">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 35px; height: 35px;">A</div>
+                        Admin User
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                        <li><a class="dropdown-item" href="settings.html"><i class="fa-solid fa-gear me-2"></i>Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="login.html"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-wrapper pb-5">
+        <div class="container-fluid px-4">
+            <div class="row g-4">
+                
+                <!-- Sidebar -->
+                <div class="col-xl-2 col-lg-3" data-aos="fade-right">
+                    <div class="dashboard-card p-3 sticky-top" style="top: 90px; height: calc(100vh - 120px); overflow-y: auto;">
+                        <p class="text-muted small fw-bold text-uppercase px-3 mb-2">Main Menu</p>
+                        <div class="sidebar-menu mb-4">
+                            <a href="admin-dashboard.html" class="active"><i class="fa-solid fa-gauge me-3 w-20px"></i> Dashboard</a>
+                            <a href="#"><i class="fa-solid fa-user-doctor me-3 w-20px"></i> Doctors</a>
+                            <a href="#"><i class="fa-solid fa-users me-3 w-20px"></i> Patients</a>
+                            <a href="#"><i class="fa-solid fa-calendar-check me-3 w-20px"></i> Appointments</a>
+                            <a href="departments.html"><i class="fa-solid fa-building me-3 w-20px"></i> Departments</a>
+                        </div>
+                        
+                        <p class="text-muted small fw-bold text-uppercase px-3 mb-2">Analytics & Settings</p>
+                        <div class="sidebar-menu">
+                            <a href="reports.html"><i class="fa-solid fa-chart-pie me-3 w-20px"></i> Reports</a>
+                            <a href="#"><i class="fa-solid fa-file-invoice-dollar me-3 w-20px"></i> Billing</a>
+                            <a href="settings.html"><i class="fa-solid fa-gear me-3 w-20px"></i> Settings</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="col-xl-10 col-lg-9" data-aos="fade-left">
+                    <h3 class="fw-bold mb-4">Dashboard Overview</h3>
+                    
+                    <!-- Stats Row -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stat-card-admin shadow-sm" style="background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);">
+                                <i class="fa-solid fa-user-doctor icon-bg"></i>
+                                <h6 class="text-white-50 fw-bold mb-2">Total Doctors</h6>
+                                <h2 class="fw-bold mb-0">124</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stat-card-admin shadow-sm" style="background: linear-gradient(135deg, #198754 0%, #146c43 100%);">
+                                <i class="fa-solid fa-users icon-bg"></i>
+                                <h6 class="text-white-50 fw-bold mb-2">Total Patients</h6>
+                                <h2 class="fw-bold mb-0">8,540</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stat-card-admin shadow-sm" style="background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%); color: #000;">
+                                <i class="fa-solid fa-calendar-day icon-bg text-dark opacity-10"></i>
+                                <h6 class="text-dark-50 fw-bold mb-2 opacity-75">Today's Appts</h6>
+                                <h2 class="fw-bold mb-0 text-dark">145</h2>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="stat-card-admin shadow-sm" style="background: linear-gradient(135deg, #6f42c1 0%, #59339d 100%);">
+                                <i class="fa-solid fa-indian-rupee-sign icon-bg"></i>
+                                <h6 class="text-white-50 fw-bold mb-2">Revenue (Today)</h6>
+                                <h2 class="fw-bold mb-0">₹1.2L</h2>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-4 mb-4">
+                        <!-- Chart Section -->
+                        <div class="col-lg-8">
+                            <div class="dashboard-card p-4 h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <h5 class="fw-bold mb-0">Appointment Analytics</h5>
+                                    <select class="form-select form-select-sm w-auto">
+                                        <option>This Week</option>
+                                        <option>This Month</option>
+                                        <option>This Year</option>
+                                    </select>
+                                </div>
+                                <div class="chart-placeholder">
+                                    [ Appointment Chart Placeholder ]
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <div class="col-lg-4">
+                            <div class="dashboard-card p-4 h-100 bg-primary text-white" style="background: linear-gradient(135deg, var(--primary-color) 0%, #0b5ed7 100%);">
+                                <h5 class="fw-bold mb-4">Quick Management</h5>
+                                <div class="d-grid gap-3">
+                                    <button class="btn btn-light text-primary text-start fw-bold py-3 px-4 rounded-3 d-flex align-items-center justify-content-between hover-lift">
+                                        <span><i class="fa-solid fa-user-doctor me-2"></i> Manage Doctors</span>
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                    <button class="btn btn-light text-primary text-start fw-bold py-3 px-4 rounded-3 d-flex align-items-center justify-content-between hover-lift">
+                                        <span><i class="fa-solid fa-users me-2"></i> Manage Patients</span>
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                    <button class="btn btn-light text-primary text-start fw-bold py-3 px-4 rounded-3 d-flex align-items-center justify-content-between hover-lift">
+                                        <span><i class="fa-solid fa-building me-2"></i> Manage Depts.</span>
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity -->
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="dashboard-card p-4 h-100">
+                                <h5 class="fw-bold mb-4">Recent Appointments</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Patient</th>
+                                                <th>Doctor</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-bold">Ravi Kumar</td>
+                                                <td class="text-muted small">Dr. Priya Sharma</td>
+                                                <td><span class="badge bg-warning text-dark rounded-pill">Pending</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Anjali Desai</td>
+                                                <td class="text-muted small">Dr. Arjun Kumar</td>
+                                                <td><span class="badge bg-success rounded-pill">Completed</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Suresh Patil</td>
+                                                <td class="text-muted small">Dr. Meera Nair</td>
+                                                <td><span class="badge bg-danger rounded-pill">Cancelled</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="dashboard-card p-4 h-100">
+                                <h5 class="fw-bold mb-4">New Registrations</h5>
+                                <ul class="list-unstyled mb-0">
+                                    <li class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3 fw-bold" style="width:40px; height:40px;">VK</div>
+                                            <div>
+                                                <h6 class="mb-0 fw-bold">Vijay Krishnan</h6>
+                                                <span class="text-muted small">Patient ID: PAT-1001</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-muted small">2 hrs ago</span>
+                                    </li>
+                                    <li class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-success bg-opacity-10 text-success rounded-circle d-flex align-items-center justify-content-center me-3 fw-bold" style="width:40px; height:40px;">NM</div>
+                                            <div>
+                                                <h6 class="mb-0 fw-bold">Neha Menon</h6>
+                                                <span class="text-muted small">Patient ID: PAT-1002</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-muted small">5 hrs ago</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true });</script>
+    <script src="../js/script.js"></script>
+</body>
+</html>
